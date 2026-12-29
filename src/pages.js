@@ -140,7 +140,7 @@ export function ContactPage() {
       offices.map((office) =>
         e(
           'article',
-          { className: 'office-card', key: office.id },
+          { className: 'office-card', key: office.id, id: office.id },
           e(
             'div',
             { className: 'office-details' },
@@ -221,7 +221,7 @@ export function StaffPage() {
       staff.map((person) =>
         e(
           'article',
-          { className: 'staff-card', key: person.name },
+          { className: 'staff-card', key: person.name, id: person.id },
           e('img', { src: person.image, alt: '', className: 'staff-image' }),
           e(
             'div',

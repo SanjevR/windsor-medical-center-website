@@ -9,8 +9,8 @@ This project rebuilds the public Windsor Medical Center & Med Sleep, LLC Google 
 - Embedded Google Maps for East Windsor and Union
 - Original patient-form files stored locally under `public/forms`
 - Responsive phone, tablet, and desktop layouts
-- SEO metadata, `robots.txt`, `sitemap.xml`, a favicon, and structured data
-- Apache `.htaccess` routing and HTTPS redirection for cPanel
+- Build-time pre-rendered, crawlable HTML for all public routes; page-specific SEO metadata, `robots.txt`, generated `sitemap.xml`, favicon and structured data
+- Apache `.htaccess` canonical redirects, clean URL routing and true 404 responses for cPanel
 - No patient portal, contact form, analytics, cookies, or database
 
 ## Run locally
@@ -28,7 +28,7 @@ Open the local address shown by Vite, normally `http://localhost:5173/`.
 npm run build
 ```
 
-Vite creates a `dist` folder. Upload the **contents** of `dist`, not the `dist` folder itself, into GoDaddy `public_html`.
+Vite and the Node pre-render build create a `dist` folder with eight canonical pages and a 404 page, using the same React components. Upload the **contents** of `dist`, not the `dist` folder itself, into GoDaddy `public_html`. Include the hidden root and forms `.htaccess` files. See [DEPLOYMENT.md](DEPLOYMENT.md) and [SEO.md](SEO.md) for verification and search-engine setup.
 
 ## Updating the optional X post
 

@@ -123,6 +123,7 @@ export const forms = [
 
 export const staff = [
   {
+    id: 'dr-sri-sujanthy-rajaram',
     name: 'Dr. Sri Sujanthy Rajaram',
     credentials: 'M.D., M.P.H. (FCCP, FACP)',
     role: 'Physician',
@@ -130,6 +131,7 @@ export const staff = [
     image: '/images/drsujanthyrajaram.jpg',
   },
   {
+    id: 'dr-rajaram-kandasamy',
     name: 'Dr. Rajaram Kandasamy',
     credentials: 'M.D.',
     role: 'Physician',
