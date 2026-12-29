@@ -266,8 +266,7 @@ export function ContactActions({ office }) {
   )
 }
 
-export function SiteFooter() {
-  const year = new Date().getFullYear()
+export function SiteFooter({ year = new Date().getFullYear() } = {}) {
   return e(
     'footer',
     { className: 'site-footer' },

@@ -1,0 +1,7 @@
+# Keep approved blank templates downloadable; prefer the HTML forms page in search.
+# This is NOT access control. Never store completed forms here.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(pdf|docx)$">
+    Header always set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>

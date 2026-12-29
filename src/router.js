@@ -18,8 +18,8 @@ export function navigate(to, { replace = false } = {}) {
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
-export function useCurrentPath() {
-  const [path, setPath] = React.useState(() => normalize(window.location.pathname))
+export function useCurrentPath(initialPath) {
+  const [path, setPath] = React.useState(() => normalize(initialPath ?? window.location.pathname))
 
   React.useEffect(() => {
     const update = () => setPath(normalize(window.location.pathname))

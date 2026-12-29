@@ -1,5 +1,5 @@
 import React from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './app.js'
 import './styles.css'
 
@@ -9,10 +9,16 @@ if (!rootElement) {
   throw new Error('The site root element was not found.')
 }
 
-createRoot(rootElement).render(
-  React.createElement(
-    React.StrictMode,
-    null,
-    React.createElement(App),
-  ),
+const initialPath = rootElement.dataset.prerenderPath
+const year = rootElement.dataset.buildYear ? Number(rootElement.dataset.buildYear) : undefined
+const app = React.createElement(
+  React.StrictMode,
+  null,
+  React.createElement(App, { initialPath, year }),
 )
+
+if (initialPath) {
+  hydrateRoot(rootElement, app)
+} else {
+  createRoot(rootElement).render(app)
+}
