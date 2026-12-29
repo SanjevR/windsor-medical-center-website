@@ -1,12 +1,13 @@
-# Public search discovery
+# OpenAI Search
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: *
+# OpenAI model training
+User-agent: GPTBot
 Allow: /
 
-# Search access is independent from OpenAI model-training access.
-User-agent: GPTBot
-Disallow: /
+# All other crawlers
+User-agent: *
+Allow: /
 
 Sitemap: https://windsormedicinenewjersey.com/sitemap.xml
